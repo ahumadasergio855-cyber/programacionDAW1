@@ -1,3 +1,4 @@
+m/Templates/Licenses/license-default.txt to change this license
  */
 package com.mycompany.ud5ejerciciostablas;
 
@@ -19,13 +20,18 @@ public class UD5EjerciciosTablas {
         tablaOrdenadores = new int[15];
         Arrays.fill(tablaOrdenadores, -1);
 
-        while (puestoModificar >= 0 && puestoModificar <= 14) {
+        while (puestoModificar !=15) {
             System.out.println("Introduce el numero de puesto:");
             puestoModificar = sc.nextInt();
+                if(puestoModificar == 15){
+                    break;
+                }else if(puestoModificar < 0 || puestoModificar >= tablaOrdenadores.length){
+                    System.out.println("Puesto no valido");
+                    
+                }else{
+                    estadoActual = -1;
 
-            estadoActual = -1;
-
-            while (estadoActual != 1 || estadoActual != 0) {
+            while (estadoActual != 1 && estadoActual != 0) {
                 System.out.println("Introduce el estado que deseas ponerle a ese ordenador: ");
                 estadoActual = sc.nextInt();
 
@@ -36,6 +42,8 @@ public class UD5EjerciciosTablas {
             tablaOrdenadores[puestoModificar] = estadoActual;
             estadoNuevo += puestoModificar;
         }
+                }
+               
         }
         
 
