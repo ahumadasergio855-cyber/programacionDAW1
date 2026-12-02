@@ -1,4 +1,3 @@
-package com.mycompany.ud5ejerciciostablas;
 
 import java.util.Scanner;
 import java.util.Arrays;
@@ -60,13 +59,13 @@ public class UD5EjerciciosTablas {
                 
                  int dias = 7;
                  double importeTotal = 0 ;
-             
-                 double importe = 0;
-                for(int i = 1; i == dias ; i++){
-                    System.out.print("Registra el importe de los 7 dias de la semana: ");
+             System.out.print("Registra el importe de los 7 dias de la semana: ");
+                 double importe[] =  new double[7];
+                for(int i = 1; i < dias ; i++){
+                    
                     System.out.println("importe del dia"+ i);
-                    importe =  sc.nextDouble();
-                     importeTotal +=importe ;
+                    importe [i]=  sc.nextDouble();
+                     importeTotal +=importe[i] ;
                      
                 }
                 double media = mediaFacturacion(importeTotal);
@@ -74,7 +73,7 @@ public class UD5EjerciciosTablas {
                 System.out.println("Media diaria de los ingresos: "+ media);
                 System.out.println("El importe mas alto es: " + mayorImporte (importe));
                 System.out.println("El importe mas bajo es: " + menorImporte (importe));
-                System.out.println("El numero de dias que se supera la media son: " + diasSuperadosMedia ( importeTotal, media));
+                System.out.println("El numero de dias que se supera la media son: " + diasSuperadosMedia ( importe, media));
         }
         
         
@@ -85,26 +84,30 @@ public class UD5EjerciciosTablas {
         return mediaFacturacion;
     }
     
-    public static double mayorImporte ( double importe){
+    public static double mayorImporte ( double importe[]){
         double importeMayor = 0;
-        if(importe > importeMayor){
-           importeMayor += importe; 
+        for(int i = 1; i < importe.length; i++){
+            importeMayor = importe[i];
         }
         return importeMayor;
     }
     
-    public static double menorImporte ( double importe){
-        double importeMenor = 0;
-        if(importe < importeMenor){
-           importeMenor += importe; 
+    public static double menorImporte ( double importe[]){
+        double importeMenor = importe[0];
+        for (int i = 1 ; i < importe.length; i++){
+            if(importe [ i] < importeMenor){
+                importeMenor = importe[i];
+            }
         }
         return importeMenor;
     }
     
-    public static double diasSuperadosMedia (double importeTotal , double media){
+    public static double diasSuperadosMedia (double importe[] , double media){
         int dias = 0;
-    if(importeTotal > media){
-        dias++;
+   for( int i = 0 ; i < importe.length ; i++){
+       if(importe[i] > media){
+           dias++;
+       }
     }
     return dias;
 }
